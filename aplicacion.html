@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+   <table>
+    <thead>
+        <th>Edad</th>
+        <th>Nombre</th>
+        <th>Identificacion</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>31</td>
+            <td>Jorge</td>
+            <td>1057</td>
+        </tr>
+        <tr>
+            <td>28</td>
+            <td>Ana</td>
+            <td>1047</td>
+        </tr>
+    </tbody>
+   </table>
+<h1>Lista de personas para analisis</h1>
+    <table class="table">
+   </thead> 
+    <thead>
+        <th>Edad</th>
+        <th>Nombre</th>
+        <th>Identificacion</th>
+    </thead>
+    <tbody id="cuerpo-tabla">
+        
+    </tbody>
+   </table> 
+   <script>
+    async function obtenerDatos() {
+        respuesta = await fetch("http://127.0.0.1:5000/listaEstudiantes");
+        console.log(respuesta);
+        datos = await respuesta.json();
+        console.log(datos);
+        cuerpoTabla = document.getElementById("cuerpo-tabla");
+        cuerpoTabla.innerHTML = " ";
+        datos.forEach(estudiante => {
+            fila = document.createElement("tr");
+            fila.innerHTML = ` <td>${estudiante.edad}</td><td>${estudiante.nombre}</td></td>${estudiante.identificacion}</td> `;
+        cuerpoTabla.appendChild(fila);
+        });
+
+    }
+
+    document.addEventListener('DOMContentLoaded',obtenerDatos);
+   </script>
+</body>
+</html>
